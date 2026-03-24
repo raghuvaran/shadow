@@ -1,0 +1,14 @@
+# Secrets & environment
+.env
+deploy/.env
+
+# Backups and runtime state
+deploy/backups/
+deploy/workspace/
+*.bak
+
+# OS generated files
+*~
+.fuse_hidden*
+.Trash-*
+.nfs*
