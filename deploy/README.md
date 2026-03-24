@@ -94,6 +94,7 @@ crontab crontab.shadow
 
 This sets up:
 - Health checks every 5 minutes
+- **Token usage metrics every 5 minutes** (→ Home Assistant via MQTT)
 - Daily backups at 2 AM
 - Weekly image updates on Sundays at 3 AM
 - Daily memory-reclaim restart at 4 AM
@@ -132,7 +133,9 @@ bash scripts/backup.sh
     ├── setup.sh            # One-time Pi setup
     ├── backup.sh           # Backup config + databases
     ├── update.sh           # Pull + restart if new image
-    └── health-check.sh     # System health monitoring
+    ├── health-check.sh     # System health monitoring
+    ├── ha-metrics.sh       # Server/container metrics → HA
+    └── ha-token-metrics.sh # Token usage/cost metrics → HA
 ```
 
 ## Ports
