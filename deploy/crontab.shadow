@@ -4,6 +4,9 @@
 # Health check every 5 minutes
 */5 * * * * /home/pi/shadow/scripts/health-check.sh >> /tmp/shadow-health.log 2>&1
 
+# Token usage metrics every 5 minutes
+*/5 * * * * /home/pi/shadow/scripts/ha-token-metrics.sh >> /tmp/shadow-token-metrics.log 2>&1
+
 # Daily backup at 2:00 AM
 0 2 * * * /home/pi/shadow/scripts/backup.sh >> /tmp/shadow-backup.log 2>&1
 
