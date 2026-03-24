@@ -1,15 +1,17 @@
 # Secrets & environment
 .env
-deploy/.env
+**/.env
 
 # Backups and runtime state
 deploy/backups/
 deploy/workspace/
 *.bak
 
+# Task docs (internal)
+docs/tasks.md
+
 # OS generated files
 *~
 .fuse_hidden*
 .Trash-*
 .nfs*
-docs/tasks.md

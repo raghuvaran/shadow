@@ -1,0 +1,18 @@
+services:
+  fin-api:
+    build: .
+    container_name: fin-api
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:39100:39100"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:39100/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

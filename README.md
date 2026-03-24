@@ -6,6 +6,8 @@ A personal AI agent running [OpenClaw](https://github.com/openclaw/openclaw) on 
 
 Shadow turns a Raspberry Pi 4 into an always-on AI assistant you talk to through Slack. It runs the OpenClaw platform in Docker with optimizations for the Pi's 4GB RAM and 32GB SD card.
 
+Companion services run in separate containers with strict security boundaries — Shadow queries them via local HTTP APIs but cannot access their code, credentials, or raw data.
+
 **Key choices:**
 - **LLM**: Anthropic Claude (via API) — no local inference
 - **Channel**: Slack (socket mode)
@@ -31,7 +33,7 @@ docs/                        # Design documents
   requirements.md            # Constraints, memory budget, security
   architecture.md            # System diagrams, networking, data flow
 
-deploy/                      # Everything that goes on the Pi
+deploy/                      # Shadow agent (OpenClaw)
   OPERATOR.md                # Full setup walkthrough (start here)
   README.md                  # Quick-start reference
   docker-compose.yml         # Container definition
@@ -39,26 +41,31 @@ deploy/                      # Everything that goes on the Pi
   config/openclaw.json       # Agent configuration
   systemd/shadow.service     # Auto-start on boot
   crontab.shadow             # Scheduled maintenance
-  scripts/
-    setup.sh                 # One-shot Pi provisioning
-    backup.sh                # Daily config + DB backup
-    update.sh                # Image pull + restart
-    health-check.sh          # System health monitor
-    ha-metrics.sh            # Home Assistant MQTT metrics
+  scripts/                   # Setup, backup, update, health, metrics
+
+services/                    # Companion containers (isolated)
+  README.md                  # Security model, port allocation
+  fin-api/                   # Family banking aggregator
 ```
 
 ## Architecture
 
 ```
-Slack Cloud  -->  Shadow Gateway (:38745)  -->  Anthropic API
-                       |
-                  OpenClaw Agent
-                  (sessions, tools, cron)
-                       |
-                  SQLite (persistent)
+                          ┌────────────────────┐
+Slack Cloud  ──────────>  │  Shadow Gateway    │  ──────>  Anthropic API
+                          │  (:38745, host net) │
+                          └────────┬───────────┘
+                                   │ HTTP (localhost)
+                          ┌────────┴───────────┐
+                          │  Services          │
+                          │  (:39100+, bridge) │
+                          │                    │
+                          │  fin-api           │
+                          │  (sanitized data)  │
+                          └────────────────────┘
 ```
 
-The container runs with `network_mode: host` so it sits directly on the home network — same IP as the Pi, no port mapping, full mDNS/UPnP access.
+Shadow runs on the host network. Services run on isolated bridge networks, bind to `127.0.0.1`, and expose only sanitized JSON — no credentials, no PII. See [`services/README.md`](services/README.md) for the full security model.
 
 ## Design Documents
 
