@@ -1,0 +1,14 @@
+# Shadow (OpenClaw) - Scheduled tasks
+# Install with: crontab crontab.shadow
+
+# Health check every 5 minutes
+*/5 * * * * /home/pi/shadow/scripts/health-check.sh >> /tmp/shadow-health.log 2>&1
+
+# Daily backup at 2:00 AM
+0 2 * * * /home/pi/shadow/scripts/backup.sh >> /tmp/shadow-backup.log 2>&1
+
+# Weekly image update on Sunday at 3:00 AM
+0 3 * * 0 /home/pi/shadow/scripts/update.sh >> /tmp/shadow-update.log 2>&1
+
+# Daily container restart at 4:00 AM (reclaim memory)
+0 4 * * * cd /home/pi/shadow && docker compose restart >> /tmp/shadow-restart.log 2>&1
