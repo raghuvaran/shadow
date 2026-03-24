@@ -12,3 +12,4 @@ deploy/workspace/
 .fuse_hidden*
 .Trash-*
 .nfs*
+docs/tasks.md
