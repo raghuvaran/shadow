@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.13"
+  },
+  "tools": {
+    "elevated": {
+      "enabled": true
+    }
+  },
+  "browser": {
+    "enabled": false
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6"
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "elevatedDefault": "full"
+    },
+    "list": [
+      {
+        "id": "main",
+        "identity": {
+          "name": "Shadow"
+        }
+      }
+    ]
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "channels": {
+    "slack": {
+      "mode": "socket",
+      "webhookPath": "/slack/events",
+      "enabled": true,
+      "botToken": "${SLACK_BOT_TOKEN}",
+      "appToken": "${SLACK_APP_TOKEN}",
+      "userTokenReadOnly": true,
+      "groupPolicy": "open"
+    }
+  },
+  "gateway": {
+    "port": 38745,
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:38745",
+        "http://127.0.0.1:38745"
+      ]
+    }
+  }
+}

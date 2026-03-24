@@ -1,0 +1,39 @@
+services:
+  shadow:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: shadow
+    network_mode: host
+    restart: unless-stopped
+    user: "0:0"
+
+    env_file: .env
+
+    environment:
+      - HOME=/home/node
+      - NODE_OPTIONS=--max-old-space-size=1536
+      - NODE_ENV=production
+      - NODE_COMPILE_CACHE=/var/tmp/openclaw-compile-cache
+      - OPENCLAW_NO_RESPAWN=1
+
+    volumes:
+      - ./config:/home/node/.openclaw
+      - ./workspace:/home/node/.openclaw/workspace
+      - shadow-usr-local:/usr/local
+      - shadow-apt-cache:/var/cache/apt
+
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:38745/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  shadow-usr-local:
+  shadow-apt-cache:
